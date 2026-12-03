@@ -21,6 +21,8 @@ import PuntosDeVentaPage from "./modules/catalogo/pages/puntos-de-venta";
 import UsuariosPage from "./modules/catalogo/pages/usuarios";
 import LegajosPage from "./modules/rrhh/pages/legajos";
 import RrhhDashboard from "./modules/rrhh/pages/RrhhDashboard";
+import LegajoDetallePage from "./modules/rrhh/pages/legajo-detalle";
+import ParametrosPage from "./modules/rrhh/pages/parametros";
 import ProductosPage from "./modules/catalogo/pages/productos";
 import ConsumidoresPage from "./modules/catalogo/pages/consumidores";
 import ProveedoresPage from "./modules/catalogo/pages/proveedores";
@@ -163,6 +165,8 @@ export default function App() {
             <Route element={<RootLayout />}>
               <Route path="/rrhh" element={<RrhhDashboard />} />
               <Route path="/rrhh/legajos" element={<LegajosPage />} />
+              <Route path="/rrhh/legajos/:id" element={<LegajoDetallePage />} />
+              <Route path="/rrhh/parametros" element={<ParametrosPage />} />
             </Route>
           </Route>
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Download, FileText, Paperclip, Pencil, Plus, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, Download, FileText, IdCard, Paperclip, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +20,7 @@ type SortKey = "taxId" | "nombre" | "comedorNombre";
 
 const CUIL_LENGTH = 11;
 const MAX_FILE_MB = 20;
+const SIN_COMEDOR = "sin-comedor";
 
 function extension(path: string) {
   const file = path.split("/").pop() ?? "";
@@ -41,6 +42,8 @@ export default function LegajosPage() {
   const [archivosDe, setArchivosDe] = useState<LegajoResponse | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>("nombre");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  // "" = every comedor; SIN_COMEDOR = legajos with none.
+  const [filtroComedor, setFiltroComedor] = useState("");
 
   const [taxId, setTaxId] = useState("");
   const [nombre, setNombre] = useState("");
@@ -69,7 +72,15 @@ export default function LegajosPage() {
     }
   };
 
-  const sorted = [...(legajos ?? [])].sort((a, b) => {
+  const filtrados = (legajos ?? []).filter((l) =>
+    filtroComedor === ""
+      ? true
+      : filtroComedor === SIN_COMEDOR
+        ? l.comedorId === null
+        : l.comedorId === Number(filtroComedor),
+  );
+
+  const sorted = [...filtrados].sort((a, b) => {
     const av = String(a[sortKey] ?? "");
     const bv = String(b[sortKey] ?? "");
     return sortDir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
@@ -231,6 +242,18 @@ export default function LegajosPage() {
         <CardContent className="p-0">
           <DataTable
             displayedCount={sorted.length}
+            toolbarLeft={
+              <Combobox
+                options={[
+                  { value: SIN_COMEDOR, label: "Sin comedor asignado" },
+                  ...comedores.map((c) => ({ value: String(c.id), label: c.nombre })),
+                ]}
+                value={filtroComedor}
+                onChange={setFiltroComedor}
+                placeholder="Todos los comedores"
+                className="w-64"
+              />
+            }
             columns={
               <>
                 <SortableTh
@@ -266,7 +289,16 @@ export default function LegajosPage() {
                 <td className="px-6 py-4 font-mono text-xs tracking-wider text-gray-500">
                   {l.taxId}
                 </td>
-                <td className="px-6 py-4 font-medium">{l.nombre}</td>
+                <td className="px-6 py-4 font-medium">
+                  <button
+                    type="button"
+                    className="text-left hover:underline"
+                    onClick={() => navigate(`/rrhh/legajos/${l.id}`)}
+                    title="Ver ficha y valores"
+                  >
+                    {l.nombre}
+                  </button>
+                </td>
                 <td className="px-6 py-4">
                   {l.comedorNombre ?? (
                     <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
@@ -278,6 +310,14 @@ export default function LegajosPage() {
                   {l.usuarioId !== null ? "Sí" : "No"}
                 </td>
                 <td className="px-6 py-4 text-right whitespace-nowrap">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 gap-1 px-2 text-gray-600"
+                    onClick={() => navigate(`/rrhh/legajos/${l.id}`)}
+                  >
+                    <IdCard className="h-4 w-4" /> Ficha
+                  </Button>
                   <Button
                     variant="ghost"
                     size="sm"
