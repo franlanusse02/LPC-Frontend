@@ -1,5 +1,6 @@
 import type { EstadoJob } from "@/domain/enums/EstadoJob";
 import type { EstadoFila } from "@/domain/enums/EstadoFila";
+import type { OrigenImport } from "@/domain/enums/OrigenImport";
 
 export type ImportJob = {
   id: number;
@@ -12,6 +13,8 @@ export type ImportJob = {
   filasInvalidas: number;
   filasAplicadas: number;
   creadoEn: string;
+  /** Factura jobs only (App Back LPC-163); other import types omit it. */
+  origen?: OrigenImport;
 };
 
 export type ImportRow = {

@@ -1,4 +1,5 @@
 import type { EstadoJob } from "@/domain/enums/EstadoJob";
+import type { OrigenImport } from "@/domain/enums/OrigenImport";
 
 export type FacturaImportJobResponse = {
   id: number;
@@ -11,4 +12,5 @@ export type FacturaImportJobResponse = {
   filasInvalidas: number;
   filasAplicadas: number;
   creadoEn: string;
+  origen: OrigenImport;
 };

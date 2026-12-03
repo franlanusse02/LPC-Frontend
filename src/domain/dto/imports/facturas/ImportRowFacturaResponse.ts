@@ -42,4 +42,17 @@ export type ImportRowFacturaResponse = {
   medioPago: MedioPago | null;
   estadoFacturaFinal: EstadoFactura | null;
   facturaIdAplicada: number | null;
+  // AutoFacturaImport (TEC5 OCR) rows only; null on Excel rows (App Back LPC-163).
+  ocrSourceId: string | null;
+  /** 0..100 as TEC5 sends it. */
+  ocrConfidence: number | null;
+  ocrUpdatedAt: string | null;
+  proveedorCuitRaw: string | null;
+  /** Drive folder the factura came from. */
+  ocrSourceRaw: string | null;
+  moneda: string | null;
+  clienteCuitRaw: string | null;
+  tieneArchivo: boolean | null;
+  archivoTipo: string | null;
+  puntoDeVentaComedorId: number | null;
 };

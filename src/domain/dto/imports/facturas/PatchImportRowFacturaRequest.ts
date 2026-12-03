@@ -13,4 +13,6 @@ export type PatchImportRowFacturaRequest = {
   numeroFactura?: string | null;
   monto?: number | null;
   numeroOperacion?: string | null;
+  /** Punto de venta of the row's comedor (OCR rows). Patch replaces every field: send it always. */
+  puntoDeVentaComedorId?: number | null;
 };
