@@ -54,6 +54,7 @@ import {
   type ListFilterState,
 } from "@/components/ListFilters";
 import { defaultFilters } from "@/components/list-filter-defaults";
+import { FacturasOcrTab } from "../components/facturas-ocr/FacturasOcrTab";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { KpiCard } from "@/components/KpiCard";
 import { OrdenesDeCompraTable } from "../components/OrdenesDeCompraTable";
@@ -93,7 +94,7 @@ export default function ComprasContabilidad() {
     { id: number; nombre: string; taxId: string }[]
   >([]);
   const [comedores, setComedores] = useState<ComedorResponse[]>([]);
-  const [activeTab, setActiveTab] = useState<"facturas" | "ordenes">("facturas");
+  const [activeTab, setActiveTab] = useState<"facturas" | "ordenes" | "ocr">("facturas");
 
   const [listFilters, setListFiltersRaw] = useState<ListFilterState>(defaultFilters);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -655,7 +656,7 @@ export default function ComprasContabilidad() {
             }
           />
         </div>
-      ) : (
+      ) : activeTab === "ordenes" ? (
         <div className="mx-auto max-w-7xl grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3 pb-4">
           <StatCard label="Total órdenes" value={ordenStats?.total ?? 0} />
           <StatCard label="Pendientes" value={ordenStats?.pendientes ?? 0} accent="blue" />
@@ -663,13 +664,19 @@ export default function ComprasContabilidad() {
           <StatCard label="Canceladas" value={ordenStats?.canceladas ?? 0} accent="red" />
           <StatCard label="Monto total" value={fmtCurrency(ordenStats?.montoTotalActivo ?? 0)} />
         </div>
-      )}
+      ) : null}
 
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "facturas" | "ordenes")} className="mx-auto max-w-7xl">
+      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "facturas" | "ordenes" | "ocr")} className="mx-auto max-w-7xl">
         <TabsList className="mb-4 px-1">
           <TabsTrigger value="facturas">Facturas</TabsTrigger>
           <TabsTrigger value="ordenes">Órdenes de Compra</TabsTrigger>
+          <TabsTrigger value="ocr">Facturas OCR</TabsTrigger>
         </TabsList>
+
+        {/* LPC-290: facturas read by TEC5 (AutoFacturaImport) that need a person. */}
+        <TabsContent value="ocr">
+          <FacturasOcrTab />
+        </TabsContent>
 
         <TabsContent value="ordenes">
           <Card className="py-6 border-0 shadow-md rounded-xl">

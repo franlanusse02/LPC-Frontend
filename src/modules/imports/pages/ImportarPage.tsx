@@ -76,7 +76,13 @@ export default function ImportarPage() {
     }
     get(`${importType.endpoint}/jobs`)
       .then((r) => r.json())
-      .then((data) => setJobsResult({ forType: importType.key, jobs: Array.isArray(data) ? data : [] }));
+      .then((data) =>
+        setJobsResult({
+          forType: importType.key,
+          // TEC5 (AutoFacturaImport) jobs are reviewed in Compras → Facturas OCR, not here (LPC-290).
+          jobs: Array.isArray(data) ? (data as ImportJob[]).filter((j) => j.origen !== "AUTOFACTURA_IMPORT") : [],
+        }),
+      );
   }, [get, importType]);
 
   const handleUpload = async () => {
