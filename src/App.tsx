@@ -23,6 +23,7 @@ import LegajosPage from "./modules/rrhh/pages/legajos";
 import RrhhDashboard from "./modules/rrhh/pages/RrhhDashboard";
 import LegajoDetallePage from "./modules/rrhh/pages/legajo-detalle";
 import ParametrosPage from "./modules/rrhh/pages/parametros";
+import SemanasPage from "./modules/rrhh/pages/semanas";
 import ProductosPage from "./modules/catalogo/pages/productos";
 import ConsumidoresPage from "./modules/catalogo/pages/consumidores";
 import ProveedoresPage from "./modules/catalogo/pages/proveedores";
@@ -167,6 +168,7 @@ export default function App() {
               <Route path="/rrhh/legajos" element={<LegajosPage />} />
               <Route path="/rrhh/legajos/:id" element={<LegajoDetallePage />} />
               <Route path="/rrhh/parametros" element={<ParametrosPage />} />
+              <Route path="/rrhh/semanas" element={<SemanasPage />} />
             </Route>
           </Route>
 

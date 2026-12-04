@@ -7,7 +7,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { IdCard, SlidersHorizontal } from "lucide-react";
+import { CalendarDays, IdCard, SlidersHorizontal } from "lucide-react";
 
 // RRHH's home (LPC-234): legajos (with ficha and valores) and parámetros (LPC-242).
 export default function RrhhDashboard() {
@@ -34,6 +34,16 @@ export default function RrhhDashboard() {
               <IdCard className="h-5 w-5 text-gray-500 shrink-0" />
               <span className="text-sm font-medium text-gray-700">
                 Legajos
+              </span>
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => navigate("/rrhh/semanas")}
+              className="flex items-center justify-start gap-3 h-14 px-4 rounded-lg border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+            >
+              <CalendarDays className="h-5 w-5 text-gray-500 shrink-0" />
+              <span className="text-sm font-medium text-gray-700">
+                Semanas
               </span>
             </Button>
             <Button
