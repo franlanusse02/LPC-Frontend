@@ -1,4 +1,4 @@
-/** Response of POST /compras/import/facturas/autofactura/sync (App Back LPC-165). */
+/** Response of POST /api/import/facturas/autofactura/sync (App Back LPC-165). */
 export type AutoFacturaSyncResultado = {
   jobId: number | null;
   nuevas: number;

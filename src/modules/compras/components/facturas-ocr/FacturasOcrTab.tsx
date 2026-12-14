@@ -14,7 +14,7 @@ import type { AutoFacturaSyncResultado } from "@/domain/dto/imports/facturas/Aut
 import { DocumentoOcrDialog } from "./DocumentoOcrDialog";
 import { FacturaOcrRowEditor } from "./FacturaOcrRowEditor";
 
-const ENDPOINT = "/compras/import/facturas";
+const ENDPOINT = "/import/facturas";
 
 const ESTADO_STYLES: Record<EstadoFila, { label: string; bg: string; text: string }> = {
   READY: { label: "Lista", bg: "bg-emerald-100", text: "text-emerald-700" },

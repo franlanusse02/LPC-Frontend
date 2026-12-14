@@ -14,7 +14,7 @@ import { ApiError } from "@/lib/api-client";
 import type { ImportRowFacturaResponse } from "@/domain/dto/imports/facturas/ImportRowFacturaResponse";
 
 type Props = {
-  /** `/compras/import/facturas/jobs/{jobId}` of the row's job. */
+  /** `/import/facturas/jobs/{jobId}` of the row's job. */
   jobPath: string | null;
   row: ImportRowFacturaResponse | null;
   onClose: () => void;

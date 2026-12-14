@@ -20,7 +20,7 @@ import type { ImportRowFacturaResponse } from "@/domain/dto/imports/facturas/Imp
 import type { PatchImportRowFacturaRequest } from "@/domain/dto/imports/facturas/PatchImportRowFacturaRequest";
 
 type Props = {
-  /** `/compras/import/facturas/jobs/{jobId}` of the row's job. */
+  /** `/import/facturas/jobs/{jobId}` of the row's job. */
   jobPath: string | null;
   row: ImportRowFacturaResponse | null;
   onClose: () => void;
@@ -52,9 +52,9 @@ export function FacturaOcrRowEditor({ jobPath, row, onClose, onSaved }: Props) {
   useEffect(() => {
     if (!row) return;
     Promise.all([
-      get("/compras/proveedores").then((r) => r.json()),
-      get("/catalogo/comedores").then((r) => r.json()),
-      get("/catalogo/comedores/puntos-de-venta").then((r) => r.json()),
+      get("/proveedores").then((r) => r.json()),
+      get("/comedores").then((r) => r.json()),
+      get("/comedores/puntos-de-venta").then((r) => r.json()),
     ])
       .then(([p, c, pv]) => {
         setProveedores(Array.isArray(p) ? p : []);
